@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Edit, Plus, Search, Shield, Smartphone, Trash2, UserCog, Users as UsersIcon } from 'lucide-react';
+import { Edit, Eye, EyeOff, Plus, Search, Shield, Smartphone, Trash2, UserCog, Users as UsersIcon } from 'lucide-react';
 import { Badge } from '../components/Badge';
 import { Card } from '../components/Card';
 import { Modal } from '../components/Modal';
@@ -212,6 +212,7 @@ export function Users() {
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
   const [isEditUser, setIsEditUser] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
+  const [showTemporaryPassword, setShowTemporaryPassword] = useState(false);
   const [userForm, setUserForm] = useState({
     name: '',
     email: '',
@@ -298,6 +299,7 @@ export function Users() {
       status: 'Aktif',
       temporaryPassword: '',
     });
+    setShowTemporaryPassword(false);
     setIsUserModalOpen(true);
   };
 
@@ -311,6 +313,7 @@ export function Users() {
       status: user.status,
       temporaryPassword: '',
     });
+    setShowTemporaryPassword(false);
     setIsUserModalOpen(true);
   };
 
@@ -705,13 +708,23 @@ export function Users() {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1.5">Password sementara (opsional)</label>
-            <input
-              type="password"
-              value={userForm.temporaryPassword}
-              onChange={(e) => setUserForm({ ...userForm, temporaryPassword: e.target.value })}
-              className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 text-sm"
-              placeholder="Nanti diganti lewat backend / undangan"
-            />
+            <div className="relative">
+              <input
+                type={showTemporaryPassword ? 'text' : 'password'}
+                value={userForm.temporaryPassword}
+                onChange={(e) => setUserForm({ ...userForm, temporaryPassword: e.target.value })}
+                className="w-full pl-3 pr-11 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 text-sm"
+                placeholder="Nanti diganti lewat backend / undangan"
+              />
+              <button
+                type="button"
+                onClick={() => setShowTemporaryPassword((prev) => !prev)}
+                className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700"
+                aria-label={showTemporaryPassword ? 'Sembunyikan password sementara' : 'Tampilkan password sementara'}
+              >
+                {showTemporaryPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
           <div className="flex gap-3 pt-2">
             <button
